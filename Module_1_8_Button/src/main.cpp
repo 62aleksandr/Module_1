@@ -1,8 +1,8 @@
 #include <Arduino.h>
 
-#define BUTTON_PIN 16
+#define BUTTON_PIN 0
 
-uint32_t pressCount = 0;
+volatile uint32_t pressCount = 0;
 
 bool lastButtonState = HIGH;
 
@@ -11,6 +11,9 @@ void setup()
   Serial.begin(115200);
 
   pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+  uint32_t pressCount1 = 0;
+  pressCount1++;
 }
 
 void loop()
@@ -26,6 +29,8 @@ void loop()
     Serial.println(pressCount);
   }
 
+  pressCount++;
+
   lastButtonState = currentButtonState;
-  // delay(50); // Небольшая задержка для устранения дребезга кнопки
+  delay(100); // Небольшая задержка для устранения дребезга кнопки
 }

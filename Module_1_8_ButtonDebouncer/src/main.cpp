@@ -1,21 +1,21 @@
 #include <Arduino.h>
 
-#define BUTTON_PIN 16
+// #define BUTTON_PIN 16
+#define BUTTON_PIN 0
 
 // Лічильник натискань кнопки
 uint32_t pressCount = 0;
-
 // Поточний стабільний стан кнопки
 bool stableState = HIGH;
-
 // Попереднє миттєве значення кнопки
 bool lastReading = HIGH;
-
 // Час останньої зміни стану
 unsigned long t0 = 0;
 
 // Час антидребезгу (мс)
 const uint32_t FILTER_TIME = 30;
+
+bool debounceButton();
 
 void setup()
 {
@@ -27,35 +27,37 @@ void setup()
 
 void loop()
 {
-  // Зчитування поточного стану кнопки
-  bool currentReading = digitalRead(BUTTON_PIN);
+  if (debounceButton())
+  {
+    pressCount++;
 
-  // Якщо стан змінився — запускаємо таймер
+    Serial.print("Count = ");
+    Serial.println(pressCount);
+  }
+}
+
+bool debounceButton()
+{
+  bool currentReading = digitalRead(BUTTON_PIN);
   if (currentReading != lastReading)
   {
     t0 = millis();
   }
-
-  // Якщо стан не змінювався FILTER_TIME мс,
-  // вважаємо його стабільним
   if ((millis() - t0) > FILTER_TIME)
   {
-    // Виявлено новий стабільний стан
     if (currentReading != stableState)
     {
       stableState = currentReading;
+      lastReading = currentReading;
 
-      // Фіксуємо натискання (HIGH -> LOW)
       if (stableState == LOW)
       {
-        pressCount++;
-
-        Serial.print("Count = ");
-        Serial.println(pressCount);
+        return true; // кнопка нажата
       }
     }
   }
 
-  // Запам'ятовуємо останнє зчитування кнопки
   lastReading = currentReading;
+
+  return false;
 }

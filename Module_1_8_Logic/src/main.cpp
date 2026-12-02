@@ -2,7 +2,7 @@
 
 #define LED_PIN 17 // GPIO17 (LED)
 
-#define BLINK_DELAY_MS 500
+#define BLINK_DELAY_MS 1
 
 void setup()
 {
