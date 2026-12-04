@@ -7,6 +7,14 @@
 void setup()
 {
   Serial.begin(115200);
+  delay(1000); // пауза, чтобы успел открыться монитор порта по USB
+
+  Serial.printf("Total Heap: %.2f KB\n", ESP.getHeapSize() / 1024.0);
+  Serial.printf("Free Heap:  %.2f KB\n", ESP.getFreeHeap() / 1024.0);
+  Serial.printf("Total PSRAM: %.2f MB\n", ESP.getPsramSize() / (1024.0 * 1024.0));
+  Serial.printf("Free PSRAM:  %.2f MB\n", ESP.getFreePsram() / (1024.0 * 1024.0));
+  Serial.printf("Flash Size:  %.2f MB\n", ESP.getFlashChipSize() / (1024.0 * 1024.0));
+
   // Налаштовуємо пін як вихід: OUTPUT-Push-Pull
   pinMode(LED_OUT, OUTPUT);
 }

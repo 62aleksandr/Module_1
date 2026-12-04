@@ -8,6 +8,14 @@ Adafruit_NeoPixel led(1, RGB_LED_PIN, NEO_GRB + NEO_KHZ800);
 void setup()
 {
   Serial.begin(115200);
+  delay(1000); // пауза, чтобы успел открыться монитор порта по USB
+
+  Serial.printf("Total Heap: %d\n", ESP.getHeapSize());
+  Serial.printf("Free Heap: %d\n", ESP.getFreeHeap());
+  Serial.printf("Total PSRAM: %d\n", ESP.getPsramSize());
+  Serial.printf("Free PSRAM: %d\n", ESP.getFreePsram());
+  Serial.printf("Flash Size: %d\n", ESP.getFlashChipSize());
+
   led.begin();
   led.setBrightness(30);
 }
