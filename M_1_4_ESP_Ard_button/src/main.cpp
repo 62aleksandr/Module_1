@@ -1,10 +1,10 @@
 #include <Arduino.h>
 
-// Визначаємо цифровий пін, до якого підключимо зовнішній світлодіод.
-// Суфікс _OUT одразу підказує, що цей пін працює на вихід.
 #define GPIO_IN_15 15 // макрос
 #define GPIO_IN_16 16 // макрос
 #define GPIO_IN_17 17 // макрос
+
+bool buttonState;
 
 void setup()
 {
@@ -27,11 +27,17 @@ void setup()
 
 void loop()
 {
-  // digitalWrite(LED_OUT, HIGH); // Вмикаємо світлодіод (подаємо 3.3 В)
-  // Serial.println("LED ON");
-  // delay(1000); // Чекаємо 1 секунду (1000 мілісекунд)
+  // Зчитування стану GPIO_IN_15
+  buttonState = digitalRead(GPIO_IN_15);
+  printf("GPIO_IN_15: %s\n", buttonState ? "HIGH" : "LOW");
 
-  // digitalWrite(LED_OUT, LOW); // Вимикаємо світлодіод (подаємо 0 В)
-  // Serial.println("LED OFF");
-  // delay(1000); // Чекаємо 1 секунду
+  // Зчитування стану GPIO_IN_16
+  buttonState = digitalRead(GPIO_IN_16);
+  printf("GPIO_IN_16: %s\n", buttonState ? "HIGH" : "LOW");
+
+  // Зчитування стану GPIO_IN_17
+  buttonState = digitalRead(GPIO_IN_17);
+  printf("GPIO_IN_17: %s\n", buttonState ? "HIGH" : "LOW");
+
+  delay(2000); // Затримка 1 секунда
 }

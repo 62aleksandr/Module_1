@@ -10,6 +10,8 @@ Adafruit_NeoPixel led(1, RGB_LED_48, NEO_GRB + NEO_KHZ800);
 uint8_t colorIndex = 0;      // Індекс кольору (0 - зелений, 1 - червоний, 2 - синій)
 bool lastButtonState = HIGH; // Змінна для збереження попереднього стану кнопки
 
+bool buttonState; // Змінна для збереження поточного стану кнопки
+
 void setup()
 {
   // Ініціалізація послідовного інтерфейсу для відладки
@@ -28,7 +30,7 @@ void setup()
 void loop()
 {
   // Зчитування стану кнопки
-  bool buttonState = digitalRead(BUTTON_PIN);
+  buttonState = digitalRead(BUTTON_PIN);
 
   // Логіка керування
   if (lastButtonState == HIGH && buttonState == LOW)
