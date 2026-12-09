@@ -3,18 +3,14 @@
 #define ADC_PIN 4
 #define LED_PIN 15
 
-#define VREF 3.1
+#define VREF_MV 3100
 #define ADC_RESOLUTION 4095
 #define VOLTAGE_THRESHOLD 800
 #define VOLTAGE_GIST 200
 
-float getVoltage(int adcValue)
+int getVoltage(int adcValue)
 {
-  float voltage = 0.0;
-
-  voltage = (adcValue / ADC_RESOLUTION) * VREF;
-
-  return voltage;
+  return (adcValue * VREF_MV) / ADC_RESOLUTION;
 }
 
 void setup()
@@ -25,29 +21,26 @@ void setup()
   pinMode(LED_PIN, OUTPUT); // Set the LED pin as an output
 
   Serial.println("Everything is set up and ready to go!");
+  analogSetAttenuation(ADC_11db);
 }
 
 void loop()
 {
-  int adcValue = 0;
-  float voltage = 0.0;
-  int voltage_mv = 0;
+  int adcValue = analogRead(ADC_PIN); // Read the ADC value from the specified pin
+  int voltage = getVoltage(adcValue); // Convert the ADC value to voltage
 
-  adcValue = analogRead(ADC_PIN); // Read the ADC value from the specified pin
-  voltage = getVoltage(adcValue); // Convert the ADC value to voltage
+  int voltage_mv = analogReadMilliVolts(ADC_PIN);
 
-  voltage_mv = analogReadMilliVolts(ADC_PIN);
+  Serial.printf("ADC value %d, Voltage %d V, Millivolts %d\n", adcValue, voltage, voltage_mv); // Print the ADC value and voltage to the Serial Monitor
 
-  Serial.printf("ADC value %d, Voltage %.2f V, Millivolts %d\n", adcValue, voltage, voltage_mv); // Print the ADC value and voltage to the Serial Monitor
+  // if (voltage_mv < VOLTAGE_THRESHOLD - VOLTAGE_GIST)
+  // {
+  //   digitalWrite(LED_PIN, LOW); // Turn on the LED if voltage is below threshold
+  // }
+  // else if (voltage_mv > VOLTAGE_THRESHOLD)
+  // {
+  //   digitalWrite(LED_PIN, HIGH); // Turn off the LED if voltage is above threshold
+  // }
 
-  if (voltage_mv < VOLTAGE_THRESHOLD - VOLTAGE_GIST)
-  {
-    digitalWrite(LED_PIN, LOW); // Turn on the LED if voltage is below threshold
-  }
-  else if (voltage_mv > VOLTAGE_THRESHOLD)
-  {
-    digitalWrite(LED_PIN, HIGH); // Turn off the LED if voltage is above threshold
-  }
-
-  delay(200); // Wait for 200ms before the next reading
+  delay(2000); // Wait for 200ms before the next reading
 }
