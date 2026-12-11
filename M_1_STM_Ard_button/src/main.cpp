@@ -1,5 +1,7 @@
 #include <Arduino.h>
 
+// Native USB: PA11 - D"-"; PA12 - D"+";
+
 #define LED_PIN PC13
 #define BUTTON_PIN PA0
 
@@ -8,7 +10,7 @@ bool buttonState = HIGH;     // Поточний стан кнопки
 
 void setup()
 {
-  pinMode(LED_PIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT_OPEN_DRAIN);
   digitalWrite(LED_PIN, HIGH); // Одразу вимикаємо світлодіод при старті
 
   pinMode(BUTTON_PIN, INPUT_PULLUP); // Вмикаємо внутрішню підтяжку до 3.3В (важливо для кнопки KEY на PA0)

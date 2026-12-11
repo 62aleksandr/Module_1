@@ -1,5 +1,7 @@
 #include <Arduino.h>
 
+// Native USB: PA11 - D"-"; PA12 - D"+";
+
 #define analogPin PA0 // (PA0..PA7, PB0, PB1)
 #define VREF 3.3
 #define ADC_RESOLUTION 4095.0

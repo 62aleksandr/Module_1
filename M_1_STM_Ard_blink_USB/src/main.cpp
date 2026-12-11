@@ -1,9 +1,8 @@
 #include <Arduino.h>
 
-// PA11 - D"-"; PA12 - D"+"; Native USB
+// Native USB:PA11 - D"-"; PA12 - D"+";
 
 #define LED_PIN PC13
-#define BUTTON_PIN PA0 // макрос
 
 void setup()
 {
