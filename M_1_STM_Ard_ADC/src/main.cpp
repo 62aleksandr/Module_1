@@ -9,6 +9,7 @@
 void setup()
 {
   Serial.begin(115200);
+  delay(100);
   analogReadResolution(12); // АЦП 12 бит (0..4095)
 }
 
